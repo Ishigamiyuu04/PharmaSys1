@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="PharmaSys.Views.MedicinasPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:PharmaSys.Controls"
+             xmlns:models="clr-namespace:PharmaSys.Models"
+             Shell.NavBarIsVisible="False" Shell.TabBarIsVisible="False"
+             BackgroundColor="{StaticResource Fondo}">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="0,24,0,0" RowSpacing="14">
+
+        <Grid Padding="20,0" ColumnDefinitions="*,Auto">
+            <Label Text="Medicamentos" Style="{StaticResource Titulo}" />
+            <Border Grid.Column="1" Style="{StaticResource Card}" Padding="0" WidthRequest="46" HeightRequest="46">
+                <Label Text="⛉" FontSize="20" TextColor="{StaticResource Tinta}" HorizontalOptions="Center" VerticalOptions="Center" />
+                <!-- TODO: abrir popup / bottom sheet de filtros -->
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="16,0" Margin="20,0">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <Label Text="⌕" FontSize="22" TextColor="{StaticResource Gris}" VerticalOptions="Center" />
+                <Entry x:Name="TxtBuscar" TextChanged="OnBuscar" Grid.Column="1" Placeholder="Buscar por nombre o código..." PlaceholderColor="#9AA6B6" TextColor="{StaticResource Tinta}" />
+            </Grid>
+        </Border>
+
+        <Label x:Name="LblConteo" Grid.Row="2" Text="" Style="{StaticResource Sub}" Margin="20,0" />
+
+        <CollectionView x:Name="ListaMedicinas" Grid.Row="3" Margin="20,0">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Card}" Padding="14">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnMedicinaTap" CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                            <Border WidthRequest="56" HeightRequest="56" BackgroundColor="{Binding ColorIcono}" StrokeThickness="0">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                                <Label Text="{Binding Iniciales}" Style="{StaticResource Item}" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                <Label Text="{Binding Nombre}" Style="{StaticResource Item}" />
+                                <Label Text="{Binding Presentacion}" Style="{StaticResource Sub}" />
+                                <HorizontalStackLayout Spacing="6">
+                                    <Label Text="●" FontSize="10" TextColor="{Binding ColorStock}" VerticalOptions="Center" />
+                                    <Label Text="{Binding UnidadesTexto}" Style="{StaticResource Sub}" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                                                        <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{StaticResource Tinta}" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <controls:NavBarView Grid.Row="4" Active="Medicinas" />
+    </Grid>
+</ContentPage>

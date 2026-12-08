@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="PharmaSys.Views.RegistroPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             BackgroundColor="{StaticResource Fondo}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,56,24,24" Spacing="20">
+
+            <Label Text="Crear cuenta" Style="{StaticResource Titulo}" FontSize="28" />
+            <Label x:Name="LblPaso" Text="Paso 1 de 2: tu acceso" Style="{StaticResource Sub}" />
+
+            <Border Style="{StaticResource Card}" Padding="18">
+                <Grid>
+                    <VerticalStackLayout x:Name="Paso1" Spacing="10">
+                        <Entry x:Name="TxtCorreo" Placeholder="Correo" Keyboard="Email" />
+                        <Entry x:Name="TxtClave" Placeholder="Contraseña (mínimo 6)" IsPassword="True" />
+                        <Entry x:Name="TxtClave2" Placeholder="Repite la contraseña" IsPassword="True" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout x:Name="Paso2" Spacing="10" IsVisible="False">
+                        <Entry x:Name="TxtNombre" Placeholder="Nombre" />
+                        <Entry x:Name="TxtApellido" Placeholder="Apellido" />
+                        <Entry x:Name="TxtUsuario" Placeholder="Nombre de usuario" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Label x:Name="LblError" TextColor="{StaticResource Rojo}" FontSize="12" />
+
+            <Button x:Name="BtnSiguiente" Text="Continuar" BackgroundColor="{StaticResource Verde}" TextColor="White" FontAttributes="Bold" HeightRequest="52" CornerRadius="16" Clicked="OnSiguiente" />
+            <Button Text="Volver" BackgroundColor="Transparent" TextColor="{StaticResource Verde}" Clicked="OnVolver" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="PharmaSys.Views.InicioPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:PharmaSys.Controls"
+             xmlns:models="clr-namespace:PharmaSys.Models"
+             Shell.NavBarIsVisible="False" Shell.TabBarIsVisible="False"
+             BackgroundColor="{StaticResource Fondo}">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="20,24,20,16" Spacing="22">
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="2">
+                        <Label x:Name="LblSaludo" Text="Hola" Style="{StaticResource Titulo}" />
+                        <Label Text="Todo bajo control en Farmacia Central." Style="{StaticResource Sub}" />
+                    </VerticalStackLayout>
+                    <Border Grid.Column="1" WidthRequest="46" HeightRequest="46" BackgroundColor="{StaticResource VerdeSuave}" StrokeThickness="0" VerticalOptions="Start">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+                        <Label x:Name="LblIniciales" TextColor="{StaticResource Verde}" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                </Grid>
+
+                <!-- Tarjeta oscura: existencias totales -->
+                <Border StrokeThickness="0" Padding="22">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="24" /></Border.StrokeShape>
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#0F2A3A" Offset="0" />
+                            <GradientStop Color="#175C4C" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Existencias totales" TextColor="#BFD3DA" FontSize="12" />
+                            <HorizontalStackLayout Spacing="6">
+                                <Label x:Name="LblTotal" Text="0" TextColor="White" FontSize="36" FontAttributes="Bold" />
+                                <Label Text="unidades" TextColor="#BFD3DA" FontSize="12" VerticalOptions="End" Margin="0,0,0,8" />
+                            </HorizontalStackLayout>
+                            <Label x:Name="LblSubTotal" TextColor="#4ADE9A" FontSize="12" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" WidthRequest="78" HeightRequest="78" Stroke="#3DD598" StrokeThickness="6" BackgroundColor="Transparent">
+                            <Border.StrokeShape><Ellipse /></Border.StrokeShape>
+                            <Label x:Name="LblSalud" Text="0%" TextColor="White" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Resumen rápido -->
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Resumen rápido" Style="{StaticResource Seccion}" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                        <Border Style="{StaticResource Card}" Padding="14">
+                            <VerticalStackLayout Spacing="8">
+                                <Border WidthRequest="40" HeightRequest="40" BackgroundColor="{StaticResource AmbarSuave}" StrokeThickness="0" HorizontalOptions="Start">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                                    <Label Text="⚠" TextColor="{StaticResource Ambar}" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Label x:Name="LblStockBajo" Text="0" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Tinta}" />
+                                <Label Text="Stock bajo" Style="{StaticResource Sub}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource Card}" Padding="14">
+                            <VerticalStackLayout Spacing="8">
+                                <Border WidthRequest="40" HeightRequest="40" BackgroundColor="{StaticResource RojoSuave}" StrokeThickness="0" HorizontalOptions="Start">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                                    <Label Text="◔" TextColor="{StaticResource Rojo}" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Label x:Name="LblPorCaducar" Text="0" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Tinta}" />
+                                <Label Text="Por caducar" Style="{StaticResource Sub}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="2" Style="{StaticResource Card}" Padding="14">
+                            <VerticalStackLayout Spacing="8">
+                                <Border WidthRequest="40" HeightRequest="40" BackgroundColor="{StaticResource VerdeSuave}" StrokeThickness="0" HorizontalOptions="Start">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                                    <Label Text="⇄" TextColor="{StaticResource Verde}" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Label x:Name="LblMovs" Text="0" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Tinta}" />
+                                <Label Text="Movimientos" Style="{StaticResource Sub}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Alertas recientes -->
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Alertas recientes" Style="{StaticResource Seccion}" />
+                        <Label Grid.Column="1" Text="Ver todas" TextColor="{StaticResource Verde}" FontSize="12" FontAttributes="Bold" VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnVerTodas" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+                    <VerticalStackLayout x:Name="ListaAlertas" Spacing="12">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <controls:AlertaCard />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <controls:NavBarView Grid.Row="1" Active="Inicio" />
+    </Grid>
+</ContentPage>

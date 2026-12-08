@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="PharmaSys.Controls.AlertaCard"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Usa el BindingContext heredado: un objeto Alerta -->
+    <Border Style="{StaticResource Card}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+            <Border WidthRequest="48" HeightRequest="48" VerticalOptions="Start"
+                    BackgroundColor="{Binding ColorFondo}" StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                <Label Text="{Binding Icono}" TextColor="{Binding ColorIcono}" FontSize="22"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+
+            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                <Border BackgroundColor="#EEF1F5" StrokeThickness="0" Padding="10,3" HorizontalOptions="Start">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                    <Label Text="{Binding Prioridad}" FontSize="11" FontAttributes="Bold" TextColor="{Binding ColorIcono}" />
+                </Border>
+                <Label Text="{Binding Titulo}" Style="{StaticResource Item}" />
+                <Label Text="{Binding Detalle}" Style="{StaticResource Sub}" />
+                <Label Text="{Binding Tiempo}" FontSize="10" TextColor="#8A9BC0" />
+            </VerticalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

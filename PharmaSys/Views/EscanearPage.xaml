@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="PharmaSys.Views.EscanearPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+             Shell.NavBarIsVisible="False" Shell.TabBarIsVisible="False"
+             Shell.PresentationMode="ModalAnimated"
+             BackgroundColor="#0D1B26">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Barra superior -->
+        <Grid Padding="20,28,20,0" ColumnDefinitions="Auto,*,Auto">
+            <Border WidthRequest="42" HeightRequest="42" BackgroundColor="#1B2D3B" StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                <Label Text="✕" TextColor="White" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" />
+                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnCerrar" /></Border.GestureRecognizers>
+            </Border>
+            <Label Grid.Column="1" Text="Escanear código" TextColor="White" FontSize="16" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+            <Border Grid.Column="2" WidthRequest="42" HeightRequest="42" BackgroundColor="#1B2D3B" StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                <Label x:Name="LblLinterna" Text="🔦" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" />
+                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnLinterna" /></Border.GestureRecognizers>
+            </Border>
+        </Grid>
+
+        <!-- Zona de la cámara -->
+        <Grid Grid.Row="1" RowDefinitions="Auto,*" Padding="0,16,0,0">
+            <Label x:Name="LblEstado" Text="Coloca el código dentro del marco" TextColor="#7FC8E8" FontSize="12" HorizontalOptions="Center" />
+
+            <Grid Grid.Row="1" Margin="20,12,20,12">
+                <Border StrokeThickness="0" BackgroundColor="Black">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="20" /></Border.StrokeShape>
+                    <zxing:CameraBarcodeReaderView x:Name="Lector"
+                                                   IsDetecting="False"
+                                                   BarcodesDetected="OnCodigoDetectado" />
+                </Border>
+
+                <!-- Marco y línea guía encima de la cámara -->
+                <Grid WidthRequest="260" HeightRequest="150" HorizontalOptions="Center" VerticalOptions="Center" InputTransparent="True">
+                    <Border Stroke="{StaticResource Verde}" StrokeThickness="3" BackgroundColor="Transparent">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    </Border>
+                    <BoxView HeightRequest="2" Color="{StaticResource Verde}" Margin="8,0" VerticalOptions="Center" />
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- Panel inferior -->
+        <Border Grid.Row="2" BackgroundColor="White" StrokeThickness="0" Padding="24,22,24,28">
+            <Border.StrokeShape><RoundRectangle CornerRadius="28,28,0,0" /></Border.StrokeShape>
+            <VerticalStackLayout Spacing="10">
+
+                <!-- Resultado del escaneo (aparece al detectar un código) -->
+                <VerticalStackLayout x:Name="PanelResultado" IsVisible="False" Spacing="10">
+                    <VerticalStackLayout Spacing="2">
+                        <Label x:Name="LblNombre" Style="{StaticResource Seccion}" />
+                        <Label x:Name="LblDetalle" Style="{StaticResource Sub}" />
+                    </VerticalStackLayout>
+                    <Grid ColumnDefinitions="Auto,*,*" ColumnSpacing="10">
+                        <Border Style="{StaticResource Card}" Padding="12,0" WidthRequest="80">
+                            <Entry x:Name="EntCantidad" Text="1" Keyboard="Numeric" TextColor="{StaticResource Tinta}" HorizontalTextAlignment="Center" />
+                        </Border>
+                        <Button Grid.Column="1" Text="↗ Entrada" BackgroundColor="{StaticResource Verde}" TextColor="White"
+                                FontAttributes="Bold" CornerRadius="16" HeightRequest="50" Clicked="OnEntrada" />
+                        <Button Grid.Column="2" Text="↙ Salida" BackgroundColor="{StaticResource Rojo}" TextColor="White"
+                                FontAttributes="Bold" CornerRadius="16" HeightRequest="50" Clicked="OnSalida" />
+                    </Grid>
+                    <Button Text="Escanear otro" BackgroundColor="#EEF1F5" TextColor="{StaticResource Tinta}"
+                            CornerRadius="16" HeightRequest="46" Clicked="OnEscanearOtro" />
+                </VerticalStackLayout>
+
+                <!-- Captura manual del código -->
+                <VerticalStackLayout x:Name="PanelManual" Spacing="6">
+                    <Label Text="¿No puedes escanear?" Style="{StaticResource Item}" HorizontalOptions="Center" />
+                    <Label Text="Escribe el código de barras manualmente." Style="{StaticResource Sub}" HorizontalOptions="Center" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,6,0,0">
+                        <Border Style="{StaticResource Card}" Padding="14,0">
+                            <Entry x:Name="EntCodigo" Placeholder="Ej. 7501000000012" PlaceholderColor="#9AA6B6"
+                                   Keyboard="Numeric" TextColor="{StaticResource Tinta}" />
+                        </Border>
+                        <Button Grid.Column="1" Text="Buscar" BackgroundColor="{StaticResource Verde}" TextColor="White"
+                                FontAttributes="Bold" CornerRadius="16" HeightRequest="50" Clicked="OnBuscarManual" />
+                    </Grid>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>
